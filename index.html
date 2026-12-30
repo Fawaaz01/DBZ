@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon Ball Z — Interactive Z-Archive</title>
+  <meta name="description" content="Explore Dragon Ball Z fighters, transformations, the four iconic sagas, an interactive Saiyan Scouter power meter, signature Ki techniques, and the Seven Dragon Balls." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23f59e0b'/%3E%3Ccircle cx='13' cy='13' r='2.5' fill='%23b91c1c'/%3E%3Ccircle cx='23' cy='13' r='2.5' fill='%23b91c1c'/%3E%3Ccircle cx='13' cy='23' r='2.5' fill='%23b91c1c'/%3E%3Ccircle cx='23' cy='23' r='2.5' fill='%23b91c1c'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <defs>
+            <radialGradient id="dbGradNav" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff099"/>
+              <stop offset="55%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#c2410c"/>
+            </radialGradient>
+          </defs>
+          <circle cx="18" cy="18" r="16" fill="url(#dbGradNav)"/>
+          <circle cx="12" cy="11" r="3" fill="rgba(255,255,255,0.45)"/>
+          <g fill="#b91c1c">
+            <polygon points="14,10 15.1,13 18.2,13 15.7,14.8 16.6,17.8 14,16 11.4,17.8 12.3,14.8 9.8,13 12.9,13" transform="translate(0 -1) scale(0.75) translate(3 2)"/>
+            <polygon points="14,10 15.1,13 18.2,13 15.7,14.8 16.6,17.8 14,16 11.4,17.8 12.3,14.8 9.8,13 12.9,13" transform="translate(11 -1) scale(0.75) translate(2 2)"/>
+            <polygon points="14,10 15.1,13 18.2,13 15.7,14.8 16.6,17.8 14,16 11.4,17.8 12.3,14.8 9.8,13 12.9,13" transform="translate(0 10) scale(0.75) translate(3 2)"/>
+            <polygon points="14,10 15.1,13 18.2,13 15.7,14.8 16.6,17.8 14,16 11.4,17.8 12.3,14.8 9.8,13 12.9,13" transform="translate(11 10) scale(0.75) translate(2 2)"/>
+          </g>
+        </svg>
+        DRAGON BALL <span class="accent">Z</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#fighters">Fighters</a></li>
+        <li><a href="#sagas">Sagas</a></li>
+        <li><a href="#scouter">Scouter</a></li>
+        <li><a href="#techniques">Techniques</a></li>
+        <li><a href="#radar">Radar</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#radar" class="radar-pill" id="navRadarBtn" title="Dragon Balls Collected">
+          <span class="mini-orb"></span>
+          <span id="navBallCount">0 / 7</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#fighters">Fighters</a>
+      <a href="#sagas">Sagas</a>
+      <a href="#scouter">Scouter</a>
+      <a href="#techniques">Techniques</a>
+      <a href="#radar">Dragon Radar</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <img src="assets/hero.jpg" alt="Super Saiyan warrior powering up with a blazing golden aura atop a rocky desert canyon" class="hero-bg" />
+      <div class="hero-vignette"></div>
+      <div class="hero-aura-pulse"></div>
+
+      <!-- Hidden 1-Star Dragon Ball -->
+      <button class="hidden-db float-hero" data-ball="1" aria-label="Collect the 1-Star Dragon Ball" title="You spotted a Dragon Ball!"></button>
+
+      <div class="container hero-content">
+        <p class="hero-kicker">Z-Archive · 1989–1996</p>
+        <h1>Fight Beyond Your Limits</h1>
+        <p class="hero-lead">
+          An interactive tribute to the legendary warriors, world-shattering transformations, four iconic sagas, and battle-tested techniques of Dragon Ball Z.
+        </p>
+        <div class="hero-cta">
+          <a href="#fighters" class="btn btn-primary">Explore Fighters</a>
+          <a href="#scouter" class="btn btn-ghost">Launch Scouter</a>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="container hero-strip-inner">
+          <div class="strip-stat">
+            <div class="strip-num">291</div>
+            <div class="strip-label">Episodes</div>
+          </div>
+          <div class="strip-stat">
+            <div class="strip-num">4</div>
+            <div class="strip-label">Major Sagas</div>
+          </div>
+          <div class="strip-stat">
+            <div class="strip-num">8</div>
+            <div class="strip-label">Featured Warriors</div>
+          </div>
+          <div class="strip-stat">
+            <div class="strip-num" id="heroPeakPower">9,000+</div>
+            <div class="strip-label">Scouter Limit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fighters Roster -->
+    <section id="fighters" class="section halftone">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">01 / Roster <button class="hidden-db" data-ball="2" aria-label="Collect the 2-Star Dragon Ball" title="Hidden Dragon Ball"></button></p>
+            <h2>Iconic Z-Fighters &amp; Foes</h2>
+          </div>
+          <p class="section-desc">
+            Select any warrior to inspect their dossier, cycle through transformations, compare combat stats, and send them straight to the Saiyan Scouter.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter fighters by faction">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="z-fighters">Z-Fighters</button>
+            <button class="tab-btn" data-filter="saiyans">Saiyans</button>
+            <button class="tab-btn" data-filter="villains">Villains</button>
+            <button class="tab-btn" data-filter="androids">Androids &amp; Bio</button>
+          </div>
+          <div class="roster-meta">
+            <span id="rosterCount">8 Warriors</span>
+          </div>
+        </div>
+
+        <div class="fighter-grid" id="fighterGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sagas Timeline -->
+    <section id="sagas" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">02 / Chronicle <button class="hidden-db" data-ball="3" aria-label="Collect the 3-Star Dragon Ball" title="Hidden Dragon Ball"></button></p>
+            <h2>The Four Major Sagas</h2>
+          </div>
+          <p class="section-desc">
+            Trace the escalation from Earth's first brush with Saiyan invaders to the battle for the fate of the entire universe against Majin Buu.
+          </p>
+        </div>
+
+        <div class="saga-stepper" id="sagaStepper" role="tablist" aria-label="Dragon Ball Z sagas"></div>
+        <div class="saga-panel" id="sagaPanel"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Scouter -->
+    <section id="scouter" class="section halftone">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">03 / Telemetry</p>
+            <h2>Saiyan Scouter &amp; VS Clash</h2>
+          </div>
+          <p class="section-desc">
+            Lock onto any warrior and transformation to read their estimated battle power, compare two fighters head-to-head, and push the visor past its breaking point.
+          </p>
+        </div>
+
+        <div class="scouter-layout">
+          <div class="scouter-controls">
+            <div class="control-group">
+              <label for="scouterFighterA">Target A — Fighter</label>
+              <select id="scouterFighterA" class="scouter-select"></select>
+            </div>
+            <div class="control-group">
+              <label for="scouterFormA">Target A — Transformation</label>
+              <select id="scouterFormA" class="scouter-select"></select>
+            </div>
+
+            <div class="control-group" style="padding-top:10px; border-top:1px solid var(--hairline);">
+              <label for="scouterFighterB">Target B — Compare Against</label>
+              <select id="scouterFighterB" class="scouter-select"></select>
+            </div>
+            <div class="control-group">
+              <label for="scouterFormB">Target B — Transformation</label>
+              <select id="scouterFormB" class="scouter-select"></select>
+            </div>
+
+            <button class="btn btn-primary" id="scanBtn" style="width:100%; margin-top:4px;">Scan Power Level</button>
+
+            <div class="audio-row">
+              <span>Scouter Audio SFX</span>
+              <button class="tab-btn active" id="sfxToggle" type="button">On</button>
+            </div>
+          </div>
+
+          <div class="scouter-visor" id="scouterVisor">
+            <div class="visor-sweep"></div>
+
+            <div class="visor-top">
+              <span id="visorStatus">MODEL: OLD-TYPE SCOUTER MK.IV</span>
+              <span id="visorCoords">LOCK: STANDBY</span>
+            </div>
+
+            <div class="visor-reticle-wrap">
+              <div class="visor-reading">
+                <div class="visor-target-name" id="visorNameA">GOKU · BASE</div>
+                <div class="visor-power" id="visorPowerA">8,000</div>
+                <div class="visor-alert" id="visorAlert">READY TO SCAN</div>
+              </div>
+              <div class="vs-divider" id="vsDivider">VS</div>
+              <div class="visor-reading" id="visorSideB" style="text-align:right;">
+                <div class="visor-target-name" id="visorNameB">VEGETA · BASE</div>
+                <div class="visor-power" id="visorPowerB" style="color: var(--gold);">18,000</div>
+                <div class="visor-alert" id="visorRatio" style="color: var(--gold);">2.25× RATIO</div>
+              </div>
+            </div>
+
+            <div class="visor-compare-bar">
+              <div class="compare-labels">
+                <span id="compareLabelA">TARGET A: 31%</span>
+                <span id="compareLabelB" style="color: var(--gold);">TARGET B: 69%</span>
+              </div>
+              <div class="ratio-track">
+                <div class="ratio-a" id="ratioBarA" style="width: 31%;"></div>
+                <div class="ratio-b" id="ratioBarB" style="width: 69%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Techniques -->
+    <section id="techniques" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">04 / Arsenal <button class="hidden-db" data-ball="4" aria-label="Collect the 4-Star Dragon Ball" title="Hidden Dragon Ball"></button></p>
+            <h2>Signature Ki Techniques</h2>
+          </div>
+          <p class="section-desc">
+            Hold or tap Charge to gather energy into each signature attack. Reach 100% to unleash the beam blast.
+          </p>
+        </div>
+
+        <div class="tech-grid" id="techGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dragon Radar -->
+    <section id="radar" class="section halftone">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">05 / Myth</p>
+            <h2>The Seven Dragon Balls</h2>
+          </div>
+          <p class="section-desc">
+            Four Dragon Balls are tucked inside the page sections above, and three remain inside the radar range below. Gather all seven to summon Shenron and grant a wish.
+          </p>
+        </div>
+
+        <div class="radar-section-grid">
+          <div class="radar-art-card">
+            <img src="assets/dragon-balls.jpg" alt="Seven glowing translucent amber Dragon Balls with crimson stars on volcanic stone" />
+            <div class="radar-art-overlay">
+              <p class="saga-era">Eternal Legend</p>
+              <h3 style="font-family:var(--font-display); font-size:1.7rem; text-transform:uppercase; margin-top:4px;">Assemble All Seven Orbs</h3>
+              <p style="font-size:0.9rem; color:var(--paper-dim); margin-top:4px;">
+                Once gathered beneath a darkened sky, Shenron rises to grant one wish that transforms your Z-Archive experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="radar-device">
+            <div class="radar-screen" id="radarScreen" aria-label="Interactive Dragon Radar">
+              <div class="radar-crosshair-x"></div>
+              <div class="radar-crosshair-y"></div>
+              <div class="radar-ring"></div>
+            </div>
+
+            <div class="balls-row" id="ballsRow"></div>
+
+            <p id="radarStatusText" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); text-align:center;">
+              0 of 7 Dragon Balls collected. Click a glowing blip to claim or jump to it.
+            </p>
+
+            <div class="radar-btns">
+              <button class="btn btn-ghost btn-sm" id="locateNextBtn">Ping Next Ball</button>
+              <button class="btn btn-primary btn-sm" id="summonBtn" disabled>Summon Shenron (0/7)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--paper); font-family:var(--font-display); letter-spacing:0.04em;">DRAGON BALL Z // Z-ARCHIVE</strong>
+        <span style="margin-left:10px;">Fan-made interactive tribute &amp; encyclopedia.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#fighters">Fighters</a>
+        <a href="#sagas">Sagas</a>
+        <a href="#scouter">Scouter</a>
+        <a href="#radar">Radar</a>
+        <button class="btn btn-ghost btn-sm" id="resetProgressBtn">Reset Progress</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fighter Dossier Modal -->
+  <div class="modal-backdrop" id="fighterModal" role="dialog" aria-modal="true" aria-labelledby="dossierName">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeFighterModal" aria-label="Close modal">&times;</button>
+      <div class="dossier-grid" id="dossierBody"></div>
+    </div>
+  </div>
+
+  <!-- Shenron Wish Modal -->
+  <div class="modal-backdrop" id="shenronModal" role="dialog" aria-modal="true" aria-labelledby="shenronTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeShenronModal" aria-label="Close modal">&times;</button>
+      <div class="wish-modal-inner">
+        <p class="saga-era">The Sky Turns Black</p>
+        <h3 id="shenronTitle" style="font-family:var(--font-display); font-size:2.4rem; text-transform:uppercase; margin:8px 0 10px;">
+          Speak Your Wish
+        </h3>
+        <p style="color:var(--paper-dim); max-width:50ch; margin:0 auto;">
+          You have assembled all seven Dragon Balls. Choose one blessing to unlock across the Z-Archive.
+        </p>
+        <div class="wish-options">
+          <button class="wish-card" data-wish="ssj">
+            <h4>Super Saiyan Gold</h4>
+            <p>Awaken a golden theme accent across the entire website — toggleable anytime.</p>
+          </button>
+          <button class="wish-card" data-wish="senzu">
+            <h4>Infinite Senzu Beans</h4>
+            <p>Instantly restore and max out every Ki technique charge meter to 100%.</p>
+          </button>
+          <button class="wish-card" data-wish="ultra">
+            <h4>Break the Limiter</h4>
+            <p>Unlock a secret God-tier combatant reading inside the Saiyan Scouter.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
